@@ -1,6 +1,7 @@
 {
   "name": "versesnap-backend",
   "version": "0.1.0",
+  "type": "commonjs",
   "private": true,
   "description": "VerseSnap API - Express 5 backend with Prisma 6",
   "main": "src/server.js",
