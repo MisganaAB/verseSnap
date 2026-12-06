@@ -30,7 +30,16 @@ async function verifyCallback({ code, expectedNonce }) {
     const { tokens } = await c.getToken(code);
     idToken = tokens.id_token;
     if (!idToken) throw new Error('missing id_token');
-  } catch {
+  } catch (err) {
+    const responseData = err?.response?.data;
+    console.error('[google] OAuth code exchange failed:', {
+      status: err?.response?.status,
+      code: responseData?.error || err?.code || 'UNKNOWN',
+      description:
+        typeof responseData?.error_description === 'string'
+          ? responseData.error_description.slice(0, 250)
+          : undefined,
+    });
     throw new ApiError(400, 'Google authorization failed', 'GOOGLE_EXCHANGE_FAILED');
   }
 
