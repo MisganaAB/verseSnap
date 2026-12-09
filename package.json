@@ -26,5 +26,9 @@
     "telegram"
   ],
   "author": "VerseSnap Team",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "openid-client": "^6.9.1"
+  }
 }
