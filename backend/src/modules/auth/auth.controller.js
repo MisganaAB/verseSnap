@@ -107,7 +107,7 @@ async function telegramWebhook(req, res) {
   try {
     await telegram.handleUpdate(parsed.data);
   } catch (err) {
-    // Always acknowledge so Telegram does not retry the same update indefinitely.
+    
     console.error('[telegram] update handling failed:', err.message);
   }
   return sendSuccess(res, null, 'Update processed');
