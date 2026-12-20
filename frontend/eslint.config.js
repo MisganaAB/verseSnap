@@ -13,6 +13,7 @@ export default [
         window: 'readonly',
         document: 'readonly',
         fetch: 'readonly',
+        Headers: 'readonly',
         console: 'readonly',
         FormData: 'readonly',
         Response: 'readonly',
