@@ -1,4 +1,5 @@
-
+const crypto = require('crypto');
+const env = require('../config/env');
 const prisma = require('../config/database');
 const { sendMessage } = require('../services/telegram.service');
 
